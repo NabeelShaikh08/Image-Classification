@@ -109,4 +109,7 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8080, debug=True)
+    # PORT env var lets the same app run locally (8080) and on
+    # Hugging Face Spaces (7860) without code changes.
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host="0.0.0.0", port=port, debug=False)

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Trained models (too large for GitHub — see README)
+*.h5
+*.keras
+
+# Uploaded images at runtime
+webapp/static/uploads/*
+!webapp/static/uploads/.gitkeep
+
+# Training plots (regenerated)
+LossVal_loss.png
+AccVal_acc.png
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

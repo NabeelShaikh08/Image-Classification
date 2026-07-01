@@ -1,0 +1,180 @@
+/* ============================================================
+   BoneScan — warm, clean, professional
+   Light paper background · solid deep-green accent · no gradients
+   ============================================================ */
+:root {
+  --paper: #f4f1ea;          /* warm off-white background */
+  --surface: #ffffff;        /* cards */
+  --ink: #23271f;            /* near-black, warm */
+  --muted: #6e7268;          /* secondary text */
+  --line: #e4dfd3;           /* hairline borders */
+  --line-soft: #eee9de;
+
+  --accent: #1f6f52;         /* deep emerald green (solid) */
+  --accent-dark: #185844;
+  --accent-tint: #e7f0ea;    /* pale green wash */
+
+  --warn: #b8791f;
+  --danger: #b23b3b;
+  --danger-tint: #f7e9e9;
+
+  --radius: 16px;
+  --shadow-sm: 0 1px 2px rgba(35, 39, 31, 0.06);
+  --shadow: 0 10px 30px rgba(35, 39, 31, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 26px 20px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 22px; border-bottom: 1px solid var(--line);
+  margin-bottom: 40px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark {
+  width: 30px; height: 30px; display: grid; place-items: center;
+  background: var(--accent); color: #fff; border-radius: 8px;
+  font-size: 1.1rem; font-weight: 700; line-height: 1;
+}
+.brand-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600; font-size: 1.25rem; letter-spacing: -0.01em;
+}
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; font-weight: 500; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line);
+  padding: 6px 12px; border-radius: 999px; box-shadow: var(--shadow-sm);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot.ok { background: var(--accent); }
+.dot.warn { background: var(--warn); }
+
+/* ---------- intro ---------- */
+.intro { text-align: center; margin-bottom: 30px; }
+.intro h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600; font-size: clamp(2rem, 5vw, 2.7rem);
+  letter-spacing: -0.02em; line-height: 1.1;
+}
+.tagline {
+  color: var(--muted); max-width: 480px; margin: 12px auto 0; font-size: 1rem;
+}
+
+/* ---------- card ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+/* ---------- dropzone ---------- */
+.dropzone {
+  display: block; cursor: pointer; text-align: center;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px; padding: 40px 22px;
+  background: #faf8f3;
+  transition: border-color 0.2s, background 0.2s;
+}
+.dropzone:hover { border-color: var(--accent); background: var(--accent-tint); }
+.dropzone.drag { border-color: var(--accent); background: var(--accent-tint); }
+.dz-icon {
+  width: 54px; height: 54px; margin: 0 auto 14px;
+  display: grid; place-items: center; border-radius: 12px;
+  background: var(--accent-tint); color: var(--accent);
+  border: 1px solid #d4e5db;
+}
+.dz-title { font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+.dz-sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+.link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+.preview {
+  display: block; width: 100%; max-height: 340px; object-fit: contain;
+  border-radius: 12px; background: #f0ede6; border: 1px solid var(--line);
+}
+
+/* ---------- actions ---------- */
+.actions { display: flex; gap: 10px; margin-top: 18px; }
+.btn {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font: inherit; font-weight: 600; font-size: 0.98rem; cursor: pointer;
+  padding: 13px 18px; border-radius: 10px; border: 1px solid transparent;
+  transition: background 0.18s, transform 0.12s, opacity 0.2s, border-color 0.18s;
+}
+.btn.primary { color: #fff; background: var(--accent); }
+.btn.primary:not(:disabled):hover { background: var(--accent-dark); }
+.btn.primary:not(:disabled):active { transform: translateY(1px); }
+.btn.primary:disabled { background: #c7ccc3; color: #f0f0ed; cursor: not-allowed; }
+.btn.ghost {
+  flex: 0 0 auto; background: var(--surface); color: var(--muted);
+  border-color: var(--line);
+}
+.btn.ghost:hover { color: var(--ink); border-color: var(--muted); }
+
+.spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2.4px solid rgba(255, 255, 255, 0.4); border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- result ---------- */
+.result {
+  margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line-soft);
+  animation: rise 0.35s ease;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.verdict-label,
+.bars-heading {
+  text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.7rem;
+  font-weight: 600; color: var(--muted);
+}
+.verdict h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.7rem; font-weight: 600; margin-top: 4px; color: var(--accent-dark);
+}
+.blurb { color: var(--muted); margin-top: 6px; font-size: 0.94rem; }
+
+.bars-wrap { margin-top: 22px; }
+.bars { margin-top: 12px; display: grid; gap: 14px; }
+.bar-row { display: grid; gap: 6px; }
+.bar-top { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.bar-top .name { color: var(--ink); font-weight: 500; }
+.bar-top .pct { color: var(--muted); font-variant-numeric: tabular-nums; }
+.track { height: 9px; border-radius: 999px; background: #ece8df; overflow: hidden; }
+.fill {
+  height: 100%; width: 0; border-radius: 999px; background: #c3c8bf;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bar-row.lead .fill { background: var(--accent); }
+.bar-row.lead .name { color: var(--accent-dark); font-weight: 600; }
+
+/* ---------- error ---------- */
+.error {
+  margin-top: 18px; padding: 13px 16px; border-radius: 10px;
+  background: #f8ecec; border: 1px solid #ecd2d2;
+  color: var(--danger); font-size: 0.9rem;
+}
+
+.foot { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 26px; }

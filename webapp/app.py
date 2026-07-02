@@ -25,11 +25,25 @@ ALLOWED_EXT = {"png", "jpg", "jpeg", "gif", "bmp", "webp"}
 MAX_MB = 10
 
 # class order must match flow_from_directory (alphabetical)
-CLASS_NAMES = ["Oblique fracture", "Spiral Fracture"]
+# class order must match flow_from_directory (alphabetical):
+# "Oblique fracture", "Other", "Spiral Fracture"
+CLASS_NAMES = ["Oblique fracture", "Other", "Spiral Fracture"]
+
+# what the user actually sees for each internal class
+DISPLAY_NAMES = {
+    "Oblique fracture": "Oblique fracture",
+    "Other": "Not an X-ray",
+    "Spiral Fracture": "Spiral Fracture",
+}
 CLASS_BLURB = {
     "Oblique fracture": "A diagonal break across the bone shaft, typically from an angled force.",
     "Spiral Fracture": "A twisting break that spirals around the bone, usually from a rotational force.",
+    "Other": "This image doesn't look like a bone X-ray, so no fracture assessment was made. Please upload a bone X-ray.",
 }
+
+# secondary guard: if the model isn't at least this confident, treat the
+# result as inconclusive rather than asserting a fracture type.
+CONFIDENCE_THRESHOLD = 45.0  # percent
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
@@ -91,18 +105,28 @@ def predict():
 
     preds = model.predict(x)[0]
     idx = int(np.argmax(preds))
-    label = CLASS_NAMES[idx]
+    raw_label = CLASS_NAMES[idx]
+    confidence = round(float(preds[idx]) * 100, 2)
 
-    # full probability breakdown for the UI bars
+    # full probability breakdown for the UI bars (using display names)
     probs = [
-        {"name": CLASS_NAMES[i], "value": round(float(p) * 100, 2)}
+        {"name": DISPLAY_NAMES.get(CLASS_NAMES[i], CLASS_NAMES[i]),
+         "value": round(float(p) * 100, 2)}
         for i, p in enumerate(preds)
     ]
 
+    label = DISPLAY_NAMES.get(raw_label, raw_label)
+    blurb = CLASS_BLURB.get(raw_label, "")
+
+    # secondary guard: low confidence on a fracture verdict is inconclusive
+    if raw_label != "Other" and confidence < CONFIDENCE_THRESHOLD:
+        label = "Inconclusive"
+        blurb = "The model isn't confident about this image. Please upload a clear bone X-ray."
+
     return jsonify(
         label=label,
-        blurb=CLASS_BLURB.get(label, ""),
-        confidence=round(float(preds[idx]) * 100, 2),
+        blurb=blurb,
+        confidence=confidence,
         probabilities=probs,
         image_url=url_for("static", filename=f"uploads/{fname}"),
     )

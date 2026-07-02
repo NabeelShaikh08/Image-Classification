@@ -19,7 +19,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "model_vgg16.h5")
 
 # alphabetical order used by flow_from_directory -> class_indices
-CLASS_NAMES = ["Oblique fracture", "Spiral Fracture"]
+CLASS_NAMES = ["Oblique fracture", "Other", "Spiral Fracture"]
 
 
 def predict(img_path):
